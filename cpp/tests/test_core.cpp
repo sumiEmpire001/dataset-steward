@@ -1,7 +1,5 @@
 #include "EmbeddedCore.h"
 #include <cassert>
-#include <stdint.h>
-
 int main() {
   using namespace lord_sumi;
   NumericQualityGate gate(0.0, 100.0);
@@ -16,8 +14,8 @@ int main() {
   assert(s.accepted == 2 && s.rejected == 5 && s.missing == 2);
   NumericQualityGate bad(10.0, 0.0);
   assert(bad.inspect("5") == Quality::Fault);
-  NumericQualityGate overflow(0.0, 100.0);
-  assert(overflow.inspect("999999999999999999999999999999") == Quality::Invalid);
-  assert(overflow.inspect("101") == Quality::OutOfRange);
+  NumericQualityGate too_long(0.0, 100.0);
+  assert(too_long.inspect("999999999999999999999999999999999") == Quality::Invalid);
+  assert(too_long.inspect("101") == Quality::OutOfRange);
   return 0;
 }
